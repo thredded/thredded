@@ -58,7 +58,7 @@ jobs:
       fail-fast: false
       matrix:
         node: ["22"]
-        rails_version: ["8.0"]
+        rails_version: ["8.0", "8.1", "edge"]
         # quoted, otherwise YAML reads 4.0 as the number 4
         ruby: ["3.4", "4.0"]
         db: [sqlite3, postgresql, mysql2]
