@@ -9,8 +9,6 @@
 
 See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.1...main
 
-## (Other plans for v2.0)
-
 * drop `ContentFormatter.whitelist` just use `ContentFormatter.allowlist`
 
 # v1.2.1
