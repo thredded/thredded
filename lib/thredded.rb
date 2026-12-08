@@ -10,6 +10,8 @@ require 'rinku'
 require 'kaminari'
 require 'rails_gravatar'
 require 'active_job'
+# for `5.minutes` etc. below: not loaded implicitly by the railties since Rails 8.2
+require 'active_support/core_ext/numeric/time'
 require 'inline_svg'
 
 # Require these explictly to make sure they are not reloaded.
