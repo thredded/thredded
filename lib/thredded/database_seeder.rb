@@ -68,7 +68,10 @@ module Thredded
         end
       end
       SKIP_CALLBACKS.each { |(klass, *args)| delete_callbacks(klass, *args) }
-      WRITEABLE_READONLY_ATTRIBUTES.each { |(klass, attr)| klass.readonly_attributes.delete(attr) }
+      # reassigned, not mutated in place: the array is frozen since Rails 8.2
+      WRITEABLE_READONLY_ATTRIBUTES.each do |(klass, attr)|
+        klass._attr_readonly = (klass.readonly_attributes - [attr]).freeze
+      end
       logger_was = ActiveRecord::Base.logger
       ActiveRecord::Base.logger = nil
       yield
@@ -79,12 +82,13 @@ module Thredded
           self.counter_cached_association_names = original_counter_cached_association_names
         end
       end
-      SKIP_CALLBACKS.each do |(klass, *args)|
-        args = args.dup
-        klass.send(:set_options_for_callbacks!, args)
-        klass.set_callback(*args)
+      SKIP_CALLBACKS.each do |(klass, name, type, *filters_and_options)|
+        # e.g. Thredded::Post.after_commit(:auto_follow_and_notify, on: %i[create update])
+        klass.public_send(:"#{type}_#{name}", *filters_and_options)
       end
-      WRITEABLE_READONLY_ATTRIBUTES.each { |(klass, attr)| klass.readonly_attributes << attr }
+      WRITEABLE_READONLY_ATTRIBUTES.each do |(klass, attr)|
+        klass._attr_readonly = (klass.readonly_attributes | [attr]).freeze
+      end
       ActiveRecord::Base.logger = logger_was
     end
 

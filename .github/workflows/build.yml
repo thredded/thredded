@@ -58,10 +58,18 @@ jobs:
       fail-fast: false
       matrix:
         node: ["22"]
-        rails_version: ["8.0"]
-        # quoted, otherwise YAML reads 4.0 as the number 4
-        ruby: ["3.4", "4.0"]
+        rails_version: ["8.0", "8.1", "main"]
         db: [sqlite3, postgresql, mysql2]
+        include:
+          # One ruby per rails, so that each ruby and each rails runs at least once against every db.
+          # Each rails_version may appear only once here: a second entry would replace the first, not add jobs.
+          # Versions are quoted so that they match the strings above (and YAML would read 4.0 as the number 4).
+          - rails_version: "8.0"
+            ruby: "3.4"
+          - rails_version: "8.1"
+            ruby: "4.0"
+          - rails_version: "main"
+            ruby: "4.0"
 
     env:
       RAILS_ENV: test

@@ -402,4 +402,20 @@ module Thredded
       expect(topic.last_post_at).to be_within(1).of(topic.created_at)
     end
   end
+
+  describe Topic, '.save! with embedded posts' do
+    let!(:messageboard) { create(:messageboard) }
+    let!(:user) { create(:user) }
+
+    # On Rails 8.1+ this raised "ActiveRecord::ActiveRecordError: cannot update a new record": the post built its
+    # own unsaved user detail while the topic was being validated, and the post's counter cache was then
+    # incremented on that unsaved record. Before Rails 8.1 the increment was silently lost instead.
+    it 'saves the topic and its posts, and counts them on the user detail' do
+      topic = messageboard.topics.build(title: 'title', user: user)
+      topic.posts.build(content: 'content', user: user, messageboard: messageboard)
+      expect { topic.save! }.not_to raise_error
+      expect(topic.reload.posts_count).to eq(1)
+      expect(Thredded::UserDetail.where(user_id: user.id).sole).to have_attributes(topics_count: 1, posts_count: 1)
+    end
+  end
 end

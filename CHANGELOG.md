@@ -5,6 +5,13 @@
 * Drop support for Rails 7.0, 7.1 and 7.2 and Ruby 3.1, 3.2 and 3.3. Requires Rails 8.0+ and Ruby 3.4+. If you need
   Rails 7.x, use v1.2.1
 * Support Ruby 4.0+: the `< 4.0` upper bound on the required Ruby version is removed, and Ruby 4.0 is tested in CI
+* Support Rails 8.1, which is now tested in CI alongside Rails 8.0 and Rails main
+* Fix saving a topic together with its first post (`topic.posts.build(...); topic.save!`): the post was not counted
+  in the user's `posts_count` when this was also the user's first topic, and on Rails 8.1 it raised
+  "cannot update a new record". See also [#1016](https://github.com/thredded/thredded/pull/1016)
+* Fix an exception when submitting an invalid new topic, private topic or preferences form: validation errors are
+  now shown on the form again [#1016](https://github.com/thredded/thredded/pull/1016)
+* Fix mismatched HTML tags in the edit topic form
 * Drop onebox (link previews and embeds). URLs are now only autolinked.
 
 See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.1...main
