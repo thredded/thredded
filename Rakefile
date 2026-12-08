@@ -63,7 +63,7 @@ module TestTasks
   end
 
   def gemfiles
-    Dir.glob('./spec/gemfiles/rails_*.gemfile').sort
+    Dir.glob('./spec/gemfiles/rails_*.gemfile')
   end
 
   def dbs

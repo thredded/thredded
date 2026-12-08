@@ -20,7 +20,7 @@ dummy_root = File.expand_path('dummy', __dir__)
 webpacker_cache_dir = File.join(dummy_root, 'tmp/cache/webpacker')
 engine_digest_file = File.join(webpacker_cache_dir, 'thredded-engine-digest')
 engine_js_digest = Digest::SHA1.new.tap do |d|
-  Dir[File.join(engine_root, '{app,vendor}/assets/javascripts/**/*.{es6,js}')].sort.each do |path|
+  Dir[File.join(engine_root, '{app,vendor}/assets/javascripts/**/*.{es6,js}')].each do |path|
     d.update(path.sub(engine_root, '')).update(File.read(path))
   end
 end.hexdigest

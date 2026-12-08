@@ -153,8 +153,8 @@ module Thredded
       end
 
       # @return [String]
-      def render(view_context, **args, &block)
-        Thredded::ViewHooks::Renderer.new(view_context, @config).render(**args, &block)
+      def render(view_context, **args, &)
+        Thredded::ViewHooks::Renderer.new(view_context, @config).render(**args, &)
       end
     end
   end

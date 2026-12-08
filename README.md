@@ -23,7 +23,7 @@ Some of the features currently in Thredded:
 
 Thredded works with SQLite, MySQL (v5.6.4+), and PostgreSQL. Thredded has no infrastructure
 dependencies other than the database and, if configured in the parent application, the ActiveJob
-backend dependency such as Redis. Currently only MRI Ruby 3.3+ is supported. We would love to
+backend dependency such as Redis. Currently only MRI Ruby 3.4+ is supported. We would love to
 support JRuby and Rubinius as well.
 
 If you're looking for variations on a theme - see [Discourse]. However, it is a full rails

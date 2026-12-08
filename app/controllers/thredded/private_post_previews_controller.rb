@@ -26,8 +26,8 @@ module Thredded
     private
 
     def private_post_params
-      params.require(:post)
-        .permit(:content)
+      params
+        .expect(post: [:content])
         .merge(user: thredded_current_user)
     end
   end

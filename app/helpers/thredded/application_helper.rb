@@ -38,10 +38,10 @@ module Thredded
     end
 
     # Render the page container with the supplied block as content.
-    def thredded_page(&block)
+    def thredded_page(&)
       # enable the host app to easily check whether a thredded view is being rendered:
       content_for :thredded, true
-      content_for :thredded_page_content, &block
+      content_for(:thredded_page_content, &)
       render partial: 'thredded/shared/page'
     end
 

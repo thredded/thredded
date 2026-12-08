@@ -32,8 +32,7 @@ module Thredded
 
     def messageboard_group_params
       params
-        .require(:messageboard_group)
-        .permit(:name)
+        .expect(messageboard_group: [:name])
     end
   end
 end

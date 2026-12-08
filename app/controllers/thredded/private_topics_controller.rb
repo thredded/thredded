@@ -89,8 +89,7 @@ module Thredded
 
     def private_topic_params
       params
-        .require(:private_topic)
-        .permit(:title)
+        .expect(private_topic: [:title])
     end
   end
 end

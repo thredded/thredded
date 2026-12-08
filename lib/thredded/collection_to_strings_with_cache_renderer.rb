@@ -20,7 +20,7 @@ module Thredded
     # @param [Hash] locals
     # @return Array<[T, String]>
     def render_collection_to_strings_with_cache( # rubocop:disable Metrics/ParameterLists
-      view_context, collection:, partial:, expires_in:, render_threads: self.class.render_threads, locals: {}, **opts
+      view_context, collection:, partial:, expires_in:, render_threads: self.class.render_threads, locals: {}, **
     )
       template = @lookup_context.find_template(partial, [], true, locals.keys, {})
       collection = collection.to_a
@@ -42,7 +42,7 @@ module Thredded
         rendered_partials = render_partials(
           view_context,
           collection: collection_to_render, render_threads: render_threads,
-          partial: partial, locals: locals, **opts
+          partial: partial, locals: locals, **
         ).each
 
         ordered_keys.map do |cache_key|
