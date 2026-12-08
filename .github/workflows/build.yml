@@ -117,19 +117,6 @@ jobs:
           spec/dummy/node_modules
         key: yarn-${{ runner.os }}-${{ hashFiles('spec/dummy/yarn.lock') }}
 
-    - name: Restore Onebox Data and Views Cache
-      uses: actions/cache/restore@v4
-      id: restore-onebox-data-and-views
-      with:
-        path: |
-          tmp/cache/onebox-data
-          tmp/cache/onebox-views
-          spec/dummy/tmp/cache/onebox-data
-          spec/dummy/tmp/cache/onebox-views
-        key: onebox-data-and-views-${{ runner.os }}-${{ github.sha }}
-        restore-keys: |
-          onebox-data-and-views-${{ runner.os }}-
-
     - name: Restore compiled assets cache
       uses: actions/cache/restore@v4
       id: restore-assets-cache
@@ -191,17 +178,6 @@ jobs:
     #   uses: paambaati/codeclimate-action@v8.0.0
     #   env:
     #     CC_TEST_REPORTER_ID: <code_climate_reporter_id>
-
-    - name: Cache Onebox Data and Views Cache
-      uses: actions/cache/save@v4
-      if: steps.restore-onebox-data-and-views.outputs.cache-hit != 'true'
-      with:
-        path: |
-          tmp/cache/onebox-data
-          tmp/cache/onebox-views
-          spec/dummy/tmp/cache/onebox-data
-          spec/dummy/tmp/cache/onebox-views
-        key: onebox-data-and-views-${{ runner.os }}-${{ github.sha }}
 
   rubocop:
     runs-on: ubuntu-latest

@@ -6,7 +6,7 @@ _Thredded_ is a Rails forum/messageboard engine. Its goal is to be as simple and
 
 Some of the features currently in Thredded:
 
-* Markdown (default) and / or BBCode post formatting, with [onebox] and `<spoiler>` / `[spoiler]` tag support.
+* Markdown (default) and / or BBCode post formatting, with `<spoiler>` / `[spoiler]` tag support.
 * (Un)read posts tracking.
 * Email notifications, topic subscriptions, @-mentions, per-messageboard notification settings.
 * Private group messaging.
@@ -30,7 +30,6 @@ If you're looking for variations on a theme - see [Discourse]. However, it is a 
 application and not an engine like Thredded.
 
 [Discourse]: http://www.discourse.org/
-[onebox]: https://github.com/discourse/onebox
 
 Table of Contents
 =================

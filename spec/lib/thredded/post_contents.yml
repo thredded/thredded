@@ -19,11 +19,11 @@
       <a href="/forum/a-topic">a topic</a><br>
       <a href="http://example.com" target="_blank" rel="nofollow noopener">link</a></p>
 
-  youtube videos:
+  youtube URLs are autolinked, not embedded:
     - |
       https://www.youtube.com/watch?v=MrQmQp2P3g4
     - |
-      <div class="thredded--embed-16-by-9"><iframe src="https://www.youtube.com/embed/MrQmQp2P3g4?feature=oembed&amp;wmode=opaque" width="480" height="360" frameborder="0" allowfullscreen="" seamless="seamless" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe></div>
+      <p><a href="https://www.youtube.com/watch?v=MrQmQp2P3g4" target="_blank" rel="nofollow noopener">https://www.youtube.com/watch?v=MrQmQp2P3g4</a></p>
 
   quotes in markdown:
     - |
@@ -37,14 +37,13 @@
 
       <p>I quoted</p>
 
-  youtube videos in a quote:
+  youtube URLs in a quote:
    - |
      > Here is a video:
      > https://www.youtube.com/watch?v=MrQmQp2P3g4
    - |
      <blockquote>
-     <p>Here is a video:</p>
-     <div class="thredded--embed-16-by-9"><iframe src="https://www.youtube.com/embed/MrQmQp2P3g4?feature=oembed&amp;wmode=opaque" width="480" height="360" frameborder="0" allowfullscreen="" seamless="seamless" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"></iframe></div>
+     <p>Here is a video:<br><a href="https://www.youtube.com/watch?v=MrQmQp2P3g4" target="_blank" rel="nofollow noopener">https://www.youtube.com/watch?v=MrQmQp2P3g4</a></p>
      </blockquote>
 
   code snippets in markdown:

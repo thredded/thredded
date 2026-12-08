@@ -33,7 +33,6 @@ group :test do
   gem 'faker', '>= 1.9.3'
   gem 'launchy'
   gem 'simplecov'
-  gem 'webmock'
 end
 
 gem 'db_text_search', github: 'thredded/db_text_search', branch: 'main'

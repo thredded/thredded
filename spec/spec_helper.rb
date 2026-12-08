@@ -61,14 +61,10 @@ require 'rspec/rails'
 require 'capybara/rspec'
 require 'capybara-screenshot/rspec'
 require 'pundit/rspec'
-require 'webmock/rspec'
 require 'factory_bot'
 require 'database_cleaner/active_record'
 require 'active_support/testing/time_helpers'
 require 'factories'
-
-# Driver makes web requests to localhost, configure WebMock to let them through
-WebMock.allow_net_connect!
 
 require 'rails-controller-testing'
 RSpec.configure do |config|

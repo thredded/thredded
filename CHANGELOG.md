@@ -4,6 +4,7 @@
   `rails-ujs` / `jquery_ujs` integration is gone [#1017](https://github.com/thredded/thredded/pull/1017)
 * Drop support for Rails 7.0, 7.1 and 7.2 and Ruby 3.1 and 3.2. Requires Rails 8.0+ and Ruby 3.3+. If you need
   Rails 7.x, use v1.2.1
+* Drop onebox (link previews and embeds). URLs are now only autolinked.
 
 See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.1...main
 

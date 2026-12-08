@@ -14,7 +14,7 @@ module Thredded
         remove_leading_blanks! children_after
         # Move the element out of and after the paragraph
         p.add_next_sibling element
-        # Move all the elements after the onebox to a new paragraph
+        # Move all the elements after the block element to a new paragraph
         unless children_after.empty?
           new_p = Nokogiri::XML::Node.new 'p', doc
           element.add_next_sibling new_p

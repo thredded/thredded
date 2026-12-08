@@ -68,70 +68,13 @@ describe Thredded::ContentFormatter do
     end
   end
 
-  context 'onebox' do
-    let(:xkcd_url) { 'https://xkcd.com/327/' }
+  context 'a URL on its own line' do
+    let(:url) { 'https://xkcd.com/327/' }
 
-    before do
-      stub_request(:get, "#{xkcd_url}info.0.json")
-        .to_return(body: File.read('spec/fixtures/network/xkcd327-response.json'))
-    end
-
-    context 'oneboxes a URL on its own line' do
-      it 'when it is the only line' do
-        expect(format_content(xkcd_url)).to include('onebox')
-      end
-
-      it 'with \nEOF after' do
-        expect(format_content("#{xkcd_url}\n")).to include('onebox')
-      end
-
-      it 'with \n before and \nEOF after' do
-        expect(format_content(<<~MARKDOWN)).to include('onebox')
-          Hello
-          #{xkcd_url}
-        MARKDOWN
-      end
-
-      it 'and indented' do
-        expect(format_content(<<~MARKDOWN)).to include('onebox')
-          1. Hello
-             #{xkcd_url}
-        MARKDOWN
-      end
-    end
-
-    context 'does not onebox a URL not on its own line' do
-      it 'with text before on its line' do
-        expect(format_content("Hello #{xkcd_url}")).not_to include('onebox')
-      end
-      it 'with text after on its line' do
-        expect(format_content("#{xkcd_url} Hello")).not_to include('onebox')
-      end
-    end
-
-    context 'with no onebox caching' do
-      around do |example|
-        onebox_views_cache = Thredded::HtmlPipeline::OneboxFilter.onebox_views_cache
-        Thredded::HtmlPipeline::OneboxFilter.onebox_views_cache = ActiveSupport::Cache::MemoryStore.new
-        example.run
-        Thredded::HtmlPipeline::OneboxFilter.onebox_views_cache = onebox_views_cache
-      end
-
-      context 'if onebox throws an error' do
-        subject(:formatted_content) { format_content(xkcd_url) }
-
-        it 'renders just the url without error' do
-          allow(Onebox).to receive(:preview).and_raise('Onebox internal error')
-          expect(formatted_content).not_to include('onebox')
-          expect(formatted_content).to include(xkcd_url)
-          expect(formatted_content).to match(/href=["']#{xkcd_url}/)
-        end
-      end
-    end
-
-    it 'renders FakeContent sample oneboxes' do
-      # This also ensures all the oneboxes are VCR'd
-      expect { format_content(FakeContent::ONEBOXES.join("\n")) }.not_to raise_error
+    it 'is autolinked and not replaced with a preview' do
+      formatted_content = format_content(url)
+      expect(formatted_content).to match(/href=["']#{url}/)
+      expect(formatted_content).not_to include('onebox')
     end
   end
 

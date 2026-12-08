@@ -1,6 +1,5 @@
 @import "thredded/base";
 @import "thredded/components/post";
-@import "thredded/components/onebox";
 
 .thredded--email {
   font-family: $thredded-base-font-family;
@@ -28,25 +27,6 @@
     font-size: inherit;
     margin: 0 0 0.75rem;
     padding-left: 0;
-
-    .onebox-wrapper-table {
-      width: 100%;
-      td {
-        border: $thredded-base-border;
-        text-align: left;
-        padding: $thredded-small-spacing;
-        > aside.onebox {
-          margin-bottom: 0;
-          padding: 0;
-          border: 0;
-          box-shadow: none;
-        }
-      }
-    }
-
-    aside.onebox {
-      margin-bottom: $thredded-small-spacing;
-    }
   }
 }
 
