@@ -180,11 +180,6 @@ jobs:
         retention-days: 7
         if-no-files-found: ignore
 
-    # - name: Test & publish code coverage
-    #   uses: paambaati/codeclimate-action@v8.0.0
-    #   env:
-    #     CC_TEST_REPORTER_ID: <code_climate_reporter_id>
-
   rubocop:
     runs-on: ubuntu-latest
     timeout-minutes: 10
