@@ -125,9 +125,7 @@ module Thredded
     end
 
     def promote_errors(child_errors)
-      child_errors.each do |attribute, message|
-        errors.add(attribute, message)
-      end
+      child_errors.each { |error| errors.import(error) }
     end
 
     def parse_names(text) # rubocop:disable Metrics/MethodLength
