@@ -1,5 +1,9 @@
 # Unreleased
 
+See the full list of changes here: https://github.com/thredded/thredded/compare/v2.0.0...main
+
+# v2.0.0
+
 * Migrate from Turbolinks and Rails UJS to Hotwire Turbo: Thredded's JavaScript now requires Turbo, and the
   `rails-ujs` / `jquery_ujs` integration is gone [#1017](https://github.com/thredded/thredded/pull/1017)
 * Drop support for Rails 7.0, 7.1 and 7.2 and Ruby 3.1, 3.2 and 3.3. Requires Rails 8.0+ and Ruby 3.4+. If you need
@@ -13,10 +17,10 @@
   now shown on the form again [#1016](https://github.com/thredded/thredded/pull/1016)
 * Fix mismatched HTML tags in the edit topic form
 * Drop onebox (link previews and embeds). URLs are now only autolinked.
-
-See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.1...main
-
 * drop `ContentFormatter.whitelist` just use `ContentFormatter.allowlist`
+
+See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.1...v2.0.0
+
 
 # v1.2.1
 

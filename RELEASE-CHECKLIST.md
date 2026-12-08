@@ -11,7 +11,7 @@ Release checklist:
 - [ ] Update `CHANGELOG.md`. Ensure that the following links point to the future git tag for this version:
   * [ ] The "See the full list of changes here" link.
   * [ ] The migration link, if any.
-- [ ] Wait for the Travis build to come back green.
+- [ ] Wait for the Github actions build to come back green.
 - [ ] Tag the release and push it to rubygems:
 
   ```bash

@@ -108,7 +108,7 @@ Then, see the rest of this Readme for more information about using and customizi
 Add the gem to your Gemfile:
 
 ```ruby
-gem 'thredded', '~> 1.2'
+gem 'thredded', '~> 2.0'
 ```
 
 Add the Thredded [initializer] to your parent app by running the install generator.
@@ -683,7 +683,7 @@ In order to run the tests locally, you will need to be running webpack-dev-serve
 Then to run the tests, just run `rspec`. The test suite will re-create the test database on every run, so there is no need to
 run tasks that maintain the test database.
 
-By default, SQLite is used in development and test. On Travis, the tests will run using SQLite, PostgreSQL, MySQL,
+By default, SQLite is used in development and test. On Github, the tests will run using SQLite, PostgreSQL, MySQL,
 and all the supported Rails versions.
 
 The test suite requires Chromium v59+ and its WebDriver installed:
