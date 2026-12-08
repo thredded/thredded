@@ -23,7 +23,9 @@ jobs:
 
     services:
       postgresql:
-        image: postgres
+        # Keep the major version in step with the runner's pg_restore, which the migration spec uses to load a dump
+        # and which refuses to restore into a newer server.
+        image: postgres:18
         ports:
           - 5432:5432
         options: >-
