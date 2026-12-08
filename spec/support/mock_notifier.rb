@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'set'
-
 class MockNotifier
   attr_accessor :users_notified_of_new_post, :users_notified_of_new_private_post
 

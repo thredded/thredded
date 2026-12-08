@@ -20,9 +20,9 @@ module Thredded
 
       private
 
-      def render_proc(**args, &proc)
+      def render_proc(**args, &)
         @view_context.capture do
-          @view_context.instance_exec(**args, &proc)
+          @view_context.instance_exec(**args, &)
         end
       end
     end

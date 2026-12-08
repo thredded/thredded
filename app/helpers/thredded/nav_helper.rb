@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require 'set'
 module Thredded
   module NavHelper
     USER_NAV_MODERATION_PAGES = Set.new(

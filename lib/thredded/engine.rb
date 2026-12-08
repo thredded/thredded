@@ -22,7 +22,7 @@ module Thredded
     end
 
     config.after_initialize do |app|
-      next unless Rails.env.development? || Rails.env.test?
+      next unless Rails.env.local?
       next unless app.config.assets.compile && app.assets
 
       if app.assets.preprocessors.keys.exclude?('text/scss')

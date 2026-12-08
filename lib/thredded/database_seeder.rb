@@ -98,8 +98,8 @@ module Thredded
       end
     end
 
-    def self.run(**kwargs)
-      new.run(**kwargs)
+    def self.run(**)
+      new.run(**)
     end
 
     def run(users: 200, topics: 70, posts: (1..70))
@@ -258,15 +258,15 @@ module Thredded
       end
 
       # Utility method
-      def self.create(*args)
-        new.create(*args)
+      def self.create(*)
+        new.create(*)
       end
 
       delegate :log, to: :seeder
 
-      def find_or_create(*args, **kwargs)
+      def find_or_create(*, **)
         return @stored if @stored
-        @stored = (find || create(*args, **kwargs))
+        @stored = (find || create(*, **))
       end
 
       def range_of_dates_in_order(up_to: Time.zone.now, count: 1)

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'pathname'
-require 'set'
 
 module Thredded
   # Lets you include Thredded JavaScripts into your Webpack "pack".

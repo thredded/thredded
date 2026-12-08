@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'set'
-
 module Thredded
   class NotifyFollowingUsers
     def initialize(post)

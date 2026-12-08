@@ -205,8 +205,7 @@ module Thredded
 
     def topic_params_for_update
       params
-        .require(:topic)
-        .permit(:title, :locked, :sticky, :messageboard_id, category_ids: [])
+        .expect(topic: [:title, :locked, :sticky, :messageboard_id, { category_ids: [] }])
     end
 
     def current_page

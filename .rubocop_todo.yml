@@ -78,13 +78,6 @@ Gemspec/RequireMFA:
   Exclude:
     - 'thredded.gemspec'
 
-# Offense count: 1
-# Configuration parameters: Severity, Include.
-# Include: **/*.gemspec
-Gemspec/RequiredRubyVersion:
-  Exclude:
-    - 'thredded.gemspec'
-
 # Offense count: 82
 # This cop supports safe autocorrection (--autocorrect).
 Layout/EmptyLineAfterGuardClause:

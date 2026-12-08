@@ -53,9 +53,9 @@ module Thredded
 
     # @param view_context [Object] the context of the rendering view.
     # @return [String] formatted and sanitized html-safe post content.
-    def filtered_content(view_context, users_provider: ::Thredded::UsersProvider, **options)
+    def filtered_content(view_context, users_provider: ::Thredded::UsersProvider, **)
       Thredded::ContentFormatter.new(
-        view_context, users_provider: users_provider, users_provider_scope: readers, **options
+        view_context, users_provider: users_provider, users_provider_scope: readers, **
       ).format_content(content)
     end
 
