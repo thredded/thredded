@@ -171,7 +171,7 @@ to Thredded.
 
 | Rails                 | JS frameworks                             | Latest Thredded  |
 |-----------------------|-------------------------------------------|------------------|
-| Rails 8.0             | Turbo                                     | Thredded 2.0     |
+| Rails 8.0 - Rails 8.1 | Turbo                                     | Thredded 2.0     |
 | Rails 7.0 - Rails 8.0 | rails-ujs , jquery-ujs, and/or Turbolinks | Thredded 1.2     |
 | Rails 6.0 - rails 6.1 | rails-ujs , jquery-ujs, and/or Turbolinks | Thredded 1.1     |
 | Rails 5.2             | rails-ujs , jquery-ujs, and/or Turbolinks | Thredded 1.0.1   |
