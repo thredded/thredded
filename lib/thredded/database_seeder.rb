@@ -61,15 +61,10 @@ module Thredded
     def self.with_seeder_tweaks
       # Disable callbacks to avoid creating notifications and performing unnecessary updates
       DISABLE_COUNTER_CACHE.each do |klass|
-        if Thredded::Compat.rails_gte_72?
-          klass.class_eval do
-            class_attribute :original_counter_cached_association_names
-            self.original_counter_cached_association_names = counter_cached_association_names
-            self.counter_cached_association_names = []
-          end
-        else
-          klass.send(:alias_method, :original_each_counter_cached_associations, :each_counter_cached_associations)
-          klass.send(:define_method, :each_counter_cached_associations) {}
+        klass.class_eval do
+          class_attribute :original_counter_cached_association_names
+          self.original_counter_cached_association_names = counter_cached_association_names
+          self.counter_cached_association_names = []
         end
       end
       SKIP_CALLBACKS.each { |(klass, *args)| delete_callbacks(klass, *args) }
@@ -80,14 +75,8 @@ module Thredded
     ensure
       # Re-enable callbacks and counter cache
       DISABLE_COUNTER_CACHE.each do |klass|
-        if Thredded::Compat.rails_gte_72?
-          klass.class_eval do
-            self.counter_cached_association_names = original_counter_cached_association_names
-          end
-        else
-          klass.send(:remove_method, :each_counter_cached_associations)
-          klass.send(:alias_method, :each_counter_cached_associations, :original_each_counter_cached_associations)
-          klass.send(:remove_method, :original_each_counter_cached_associations)
+        klass.class_eval do
+          self.counter_cached_association_names = original_counter_cached_association_names
         end
       end
       SKIP_CALLBACKS.each do |(klass, *args)|

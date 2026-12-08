@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 source 'https://rubygems.org'
-ruby '3.0.3'
+ruby '3.4.8'
 
 gem 'thredded', path: File.dirname(__FILE__)
 
 gem 'mustache'
 
-gem 'rails', '~> 7.0.0'
-gem 'rails-i18n', '~> 7.0.0'
+gem 'rails', '~> 8.0.0'
+gem 'rails-i18n', '~> 8.0.0'
 
 gem 'webpacker', '~> 5.0'
 

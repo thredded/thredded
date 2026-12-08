@@ -1,24 +1,26 @@
-# Unreleased (plans for v2.0)
+# Unreleased
+
+* Migrate from Turbolinks and Rails UJS to Hotwire Turbo: Thredded's JavaScript now requires Turbo, and the
+  `rails-ujs` / `jquery_ujs` integration is gone [#1017](https://github.com/thredded/thredded/pull/1017)
+* Drop support for Rails 7.0, 7.1 and 7.2 and Ruby 3.1 and 3.2. Requires Rails 8.0+ and Ruby 3.3+. If you need
+  Rails 7.x, use v1.2.1
+
+See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.1...main
+
+## (Other plans for v2.0)
 
 * drop `ContentFormatter.whitelist` just use `ContentFormatter.allowlist`
-* Support for Turbo/Hotwire (and drop Turboscript etc)
-* Remove the remaining Rails UJS integration in favor of Turbo-powered helpers.
-* Migrate from Turbolinks to Hotwire Turbo
-* Drop rails_ujs requirement
-* Drop rails 7.0, 7.1
-
-See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.0...main
 
 # v1.2.1
 
-* Fix an exception being thrown when you have `config.assets.compile = false` on non-production environments [#1011]
+* Fix an exception being thrown when you have `config.assets.compile = false` on non-production environments [#1011](https://github.com/thredded/thredded/pull/1011)
 
 See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.0...v1.2.1
 
 # v1.2.0
 
 * Working with Rails 8.0 (dropped active_record_union)
-* Working for Rails 7.2 [#985, #988, #991]
+* Working for Rails 7.2 [#985](https://github.com/thredded/thredded/pull/985) [#988](https://github.com/thredded/thredded/pull/988) [#991](https://github.com/thredded/thredded/pull/991)
 * Tested against Rails 7.0 - 8.0 and Ruby 3.1 - 3.3
 * Dropped support for EOL'd Rails (6.0, 6.1) and Ruby (2.7, 3.0) - if you needs support for rails 6.0 and 6.1, use v1.1.0
 
@@ -26,10 +28,10 @@ See the full list of changes here: https://github.com/thredded/thredded/compare/
 
 # v1.1.0
 
-* fix issue with mis-rendering of posts in multithreading (and add tests) [#971]
-* fix rare issue with rendering of duplicated posts [#973]
+* fix issue with mis-rendering of posts in multithreading (and add tests) [#971](https://github.com/thredded/thredded/pull/971)
+* fix rare issue with rendering of duplicated posts [#973](https://github.com/thredded/thredded/pull/973)
 * Drop support for Rails 5.2 - if you need support for rails 5.2 use v1.0.x
-* fix thredded routes when main app has `include rails.application.routes.url_helpers` in its helpers [#961]
+* fix thredded routes when main app has `include rails.application.routes.url_helpers` in its helpers [#961](https://github.com/thredded/thredded/pull/961)
 * Drop support for html-pipeline < 2.14.1
 
 See the full list of changes here: https://github.com/thredded/thredded/compare/v1.0.1...v1.1.0
@@ -49,11 +51,11 @@ See the full list of changes here: https://github.com/thredded/thredded/compare/
 
 ### Fixed
 
-* Fix a bug when there is an ophaned PostModerationRecord. #857. Thanks @andreibondarev
-* Fix an issue with localised labels #859. Thanks @denzelem
-* Switch to RailsGravatar. #881 Thanks @rickychilcott
-* Fixed a bug with preview rendering on Rails 6.0+ #932
-* Fixed issues with Database Pool exhaustion #926 - thanks to @rickychilcott and others.
+* Fix a bug when there is an ophaned PostModerationRecord. [#857](https://github.com/thredded/thredded/pull/857). Thanks @andreibondarev
+* Fix an issue with localised labels [#859](https://github.com/thredded/thredded/pull/859). Thanks @denzelem
+* Switch to RailsGravatar. [#881](https://github.com/thredded/thredded/pull/881) Thanks @rickychilcott
+* Fixed a bug with preview rendering on Rails 6.0+ [#932](https://github.com/thredded/thredded/pull/932)
+* Fixed issues with Database Pool exhaustion [#926](https://github.com/thredded/thredded/pull/926) - thanks to @rickychilcott and others.
 
 ### Removed
 
