@@ -2,7 +2,7 @@
 
 module Thredded
   module HtmlPipeline
-    class AtMentionFilter < ::HTML::Pipeline::Filter
+    class AtMentionFilter < ::Thredded::HtmlPipeline::Filter
       DEFAULT_IGNORED_ANCESTOR_TAGS = %w[pre code tt a style].freeze
 
       # @param context [Hash]

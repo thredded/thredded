@@ -28,7 +28,7 @@ module Thredded
       attr_accessor :after_sanitization_filters
 
       def sanitization_filter_allowlist_config
-        HTML::Pipeline::SanitizationFilter::ALLOWLIST
+        Thredded::HtmlPipeline::SanitizationFilter::ALLOWLIST
       end
     end
 
@@ -78,14 +78,15 @@ module Thredded
     ]
 
     self.sanitization_filters = [
-      HTML::Pipeline::SanitizationFilter,
+      Thredded::HtmlPipeline::SanitizationFilter,
     ]
 
     self.after_sanitization_filters = [
       Thredded::HtmlPipeline::WrapIframesFilter,
     ]
 
-    # All the HTML::Pipeline filters, read-only.
+    # All the filters, in the order they are run, read-only.
+    # A filter is anything that responds to `call(doc, context, result)`, see Thredded::HtmlPipeline::Filter.
     def self.pipeline_filters
       filters = [
         *before_markup_filters,
@@ -110,10 +111,11 @@ module Thredded
     # @param content [String]
     # @return [String] formatted and sanitized html-safe content.
     def format_content(content)
-      pipeline = HTML::Pipeline.new(content_pipeline_filters, content_pipeline_options.deep_merge(@pipeline_options))
-      result = pipeline.call(content, view_context: @view_context)
+      context = content_pipeline_options.deep_merge(@pipeline_options).merge(view_context: @view_context).freeze
+      result = {}
+      output = content_pipeline_filters.inject(content) { |doc, filter| filter.call(doc, context, result) }
       # rubocop:disable Rails/OutputSafety
-      result[:output].to_s.html_safe
+      output.to_s.html_safe
       # rubocop:enable Rails/OutputSafety
     end
 
@@ -130,12 +132,12 @@ module Thredded
 
     protected
 
-    # @return [Array<HTML::Pipeline::Filter]>]
+    # @return [Array<#call>]
     def content_pipeline_filters
       ContentFormatter.pipeline_filters
     end
 
-    # @return [Hash] options for HTML::Pipeline.new
+    # @return [Hash] the context passed to each filter
     def content_pipeline_options
       {
         asset_root: Rails.application.config.action_controller.asset_host || '',
