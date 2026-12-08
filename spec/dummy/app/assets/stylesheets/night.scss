@@ -24,12 +24,6 @@ $thredded-dark-gray: rgba(#fff, 0.1);
 $thredded-light-gray: rgba(#424242, 0.8);
 $thredded-spoiler-background-color: rgba(#424242, .32) !default;
 
-$thredded-onebox-favicon-properties: (
-  'favicons/amazon.png': (filter: invert(100%) hue-rotate(175deg) brightness(150%)),
-  'favicons/github.png': (filter: invert(100%)),
-  'favicons/wikipedia.png': (filter: invert(100%)),
-);
-
 $app-bg: #212121;
 @import "dummy_app";
 @import "thredded-coderay-night";

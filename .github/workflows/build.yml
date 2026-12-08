@@ -23,7 +23,9 @@ jobs:
 
     services:
       postgresql:
-        image: postgres
+        # Keep the major version in step with the runner's pg_restore, which the migration spec uses to load a dump
+        # and which refuses to restore into a newer server.
+        image: postgres:18
         ports:
           - 5432:5432
         options: >-
@@ -56,16 +58,12 @@ jobs:
       fail-fast: false
       matrix:
         node: ["22"]
-        rails_version: ["7.0", "7.1", "7.2", "8.0"]
+        rails_version: ["8.0"]
         db: [sqlite3, postgresql, mysql2]
         include:
           # one ruby per rails - to cut down noise, we can add variety if there's a reason
-          - rails_version: 7.0
-            ruby: 3.1
-          - rails_version: 7.1
-            ruby: 3.2
-          - rails_version: 7.2
-            ruby: 3.2
+          - rails_version: 8.0
+            ruby: 3.3
           - rails_version: 8.0
             ruby: 3.4
 
@@ -120,19 +118,6 @@ jobs:
         path: |
           spec/dummy/node_modules
         key: yarn-${{ runner.os }}-${{ hashFiles('spec/dummy/yarn.lock') }}
-
-    - name: Restore Onebox Data and Views Cache
-      uses: actions/cache/restore@v4
-      id: restore-onebox-data-and-views
-      with:
-        path: |
-          tmp/cache/onebox-data
-          tmp/cache/onebox-views
-          spec/dummy/tmp/cache/onebox-data
-          spec/dummy/tmp/cache/onebox-views
-        key: onebox-data-and-views-${{ runner.os }}-${{ github.sha }}
-        restore-keys: |
-          onebox-data-and-views-${{ runner.os }}-
 
     - name: Restore compiled assets cache
       uses: actions/cache/restore@v4
@@ -195,17 +180,6 @@ jobs:
     #   uses: paambaati/codeclimate-action@v8.0.0
     #   env:
     #     CC_TEST_REPORTER_ID: <code_climate_reporter_id>
-
-    - name: Cache Onebox Data and Views Cache
-      uses: actions/cache/save@v4
-      if: steps.restore-onebox-data-and-views.outputs.cache-hit != 'true'
-      with:
-        path: |
-          tmp/cache/onebox-data
-          tmp/cache/onebox-views
-          spec/dummy/tmp/cache/onebox-data
-          spec/dummy/tmp/cache/onebox-views
-        key: onebox-data-and-views-${{ runner.os }}-${{ github.sha }}
 
   rubocop:
     runs-on: ubuntu-latest

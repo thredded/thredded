@@ -7,6 +7,10 @@ eval_gemfile '../../shared.gemfile'
 gem 'rails', '~> 8.0.0'
 gem 'rails-i18n', '~> 8.0.0'
 
+# Rails 8.0 passes `quirks_mode:` to JSON.generate / JSON.parse, which json 3 rejects with
+# "ArgumentError: unknown keyword: quirks_mode".
+gem 'json', '< 3'
+
 # TODO: create a new rails 7 version of dummy (probably in parallel) using import-maps ?
 gem 'webpacker', '~> 5.0'
 

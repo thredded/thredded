@@ -97,22 +97,6 @@ $thredded-badge-inactive-background: rgba($thredded-text-color, 0.3) !default;
 $thredded-badge-locked-color: $thredded-alert-warning-background;
 $thredded-badge-locked-background: $thredded-alert-warning-color;
 
-// Onebox
-$thredded-onebox-favicons: (
-  'amazon': 'favicons/amazon.png',
-  'githubblob': 'favicons/github.png',
-  'githubcommit': 'favicons/github.png',
-  'githubgist': 'favicons/github.png',
-  'githubissue': 'favicons/github.png',
-  'githubpullrequest': 'favicons/github.png',
-  'googledocs': 'favicons/google_branding/logo_drive_48px.png',
-  'stackexchange': 'favicons/stackexchange.png',
-  'twitterstatus': 'favicons/twitter.png',
-  'wikipedia': 'favicons/wikipedia.png',
-) !default;
-// Properties applied based on the image filename:
-$thredded-onebox-favicon-properties: () !default;
-
 // Layout features
 
 // Messageboards grid

@@ -123,7 +123,6 @@ Layout/EmptyLineAfterGuardClause:
     - 'lib/thredded/content_formatter.rb'
     - 'lib/thredded/database_seeder.rb'
     - 'lib/thredded/html_pipeline/at_mention_filter.rb'
-    - 'lib/thredded/html_pipeline/onebox_filter.rb'
     - 'lib/thredded/html_pipeline/spoiler_tag_filter.rb'
     - 'lib/thredded/html_pipeline/utils.rb'
     - 'lib/thredded/webpack_assets.rb'
@@ -178,7 +177,6 @@ Layout/HashAlignment:
 # SupportedStyles: leading, trailing
 Layout/LineContinuationLeadingSpace:
   Exclude:
-    - 'lib/thredded/html_pipeline/onebox_filter.rb'
     - 'spec/lib/thredded/content_formatter_spec.rb'
 
 # Offense count: 4
@@ -198,7 +196,6 @@ Layout/LineContinuationSpacing:
 Layout/LineEndStringConcatenationIndentation:
   Exclude:
     - 'lib/thredded/db_tools.rb'
-    - 'lib/thredded/html_pipeline/onebox_filter.rb'
     - 'lib/thredded/users_provider.rb'
     - 'spec/lib/thredded/content_formatter_spec.rb'
 
@@ -469,7 +466,6 @@ RSpec/NoExpectationExample:
   Exclude:
     - 'spec/configuration/with_rails_routes_included_in_application_helper_spec.rb'
     - 'spec/controllers/thredded/moderation_controller_spec.rb'
-    - 'spec/lib/thredded/html_pipeline/onebox_filter_spec.rb'
     - 'spec/migration/migration_spec.rb'
     - 'spec/system/thredded/user_views_a_topic_with_super_rich_content_spec.rb'
 
@@ -597,7 +593,6 @@ Rails/NegateInclude:
 Rails/Output:
   Exclude:
     - 'lib/thredded/database_seeder.rb'
-    - 'spec/lib/thredded/html_pipeline/onebox_filter_spec.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -817,12 +812,6 @@ Style/RedundantHeredocDelimiterQuotes:
     - 'lib/thredded/formatting_demo_content.rb'
     - 'spec/support/system/fake_content.rb'
 
-# Offense count: 1
-# This cop supports safe autocorrection (--autocorrect).
-Style/RedundantLineContinuation:
-  Exclude:
-    - 'lib/thredded/html_pipeline/onebox_filter.rb'
-
 # Offense count: 2
 # This cop supports safe autocorrection (--autocorrect).
 Style/RedundantParentheses:
@@ -856,7 +845,6 @@ Style/SafeNavigation:
 Style/SlicingWithRange:
   Exclude:
     - 'lib/thredded/database_seeder.rb'
-    - 'lib/thredded/html_pipeline/onebox_filter.rb'
     - 'lib/thredded/html_pipeline/utils.rb'
 
 # Offense count: 1
@@ -908,7 +896,6 @@ ThreadSafety/ClassAndModuleAttributes:
     - 'lib/thredded/email_transformer.rb'
     - 'lib/thredded/formatting_demo_content.rb'
     - 'lib/thredded/html_pipeline/kramdown_filter.rb'
-    - 'lib/thredded/html_pipeline/onebox_filter.rb'
     - 'spec/dummy/app/controllers/concerns/store_location_fullpath.rb'
 
 # Offense count: 20

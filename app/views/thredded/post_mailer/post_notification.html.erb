@@ -6,9 +6,8 @@
             post_url: post_permalink_url(@post.id),
             topic_title: @post.postable.title %>
     </figcaption>
-    <% cache [@post, 'content-onebox-placeholders'] do %>
-      <%= render partial: 'thredded/posts/content',
-                 locals: { post: @post, options: {onebox_placeholders: true} } %>
+    <% cache [@post, 'content-email'] do %>
+      <%= render partial: 'thredded/posts/content', locals: { post: @post } %>
     <% end %>
   </figure>
   <hr/>

@@ -93,7 +93,6 @@ module Thredded
     ]
 
     self.after_sanitization_filters = [
-      Thredded::HtmlPipeline::OneboxFilter,
       Thredded::HtmlPipeline::WrapIframesFilter,
     ]
 

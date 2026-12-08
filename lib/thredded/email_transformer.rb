@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require 'thredded/email_transformer/onebox'
 require 'thredded/email_transformer/spoiler'
 
 module Thredded
@@ -15,7 +14,7 @@ module Thredded
     class << self
       attr_accessor :transformers
     end
-    @transformers = [Onebox, Spoiler]
+    @transformers = [Spoiler]
 
     # @param dom [Nokogiri::HTML::Document]
     def self.call(doc, *)
