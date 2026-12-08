@@ -407,18 +407,15 @@ module Thredded
     let!(:messageboard) { create(:messageboard) }
     let!(:user) { create(:user) }
 
-    it 'saves without errors (minimum repro of rails 8.1 issue)' do
-      # sort-of workaround:
-      #  * turn off the counter_cache on  `Post belongs_to :user_detail` at https://github.com/thredded/thredded/blob/ec82d3171063a63855e3a51dd7a52aab8afaf3a7/app/models/thredded/post.rb#L23
-      #
-      # potential fix:
-      #  * maybe drop the foreign key on posts to messageboard and just
-      #    use the post -> topic -> messageboard key (this should be enough anyway)
-      #
-      # It might be a rails bug, but there are a lot of seemingly re-entrant callbacks
+    # On Rails 8.1+ this raised "ActiveRecord::ActiveRecordError: cannot update a new record": the post built its
+    # own unsaved user detail while the topic was being validated, and the post's counter cache was then
+    # incremented on that unsaved record. Before Rails 8.1 the increment was silently lost instead.
+    it 'saves the topic and its posts, and counts them on the user detail' do
       topic = messageboard.topics.build(title: 'title', user: user)
       topic.posts.build(content: 'content', user: user, messageboard: messageboard)
       expect { topic.save! }.not_to raise_error
+      expect(topic.reload.posts_count).to eq(1)
+      expect(Thredded::UserDetail.where(user_id: user.id).sole).to have_attributes(topics_count: 1, posts_count: 1)
     end
   end
 end

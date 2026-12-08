@@ -87,8 +87,15 @@ module Thredded
 
     private
 
+    # The user detail is looked up again while it is unsaved, because this runs more than once when the post is
+    # saved through its topic (`topic.posts.build(...); topic.save!`): first when the topic validates its posts,
+    # and again when the post itself is saved. In between, the topic may have created the user detail for the
+    # same user. Keeping our own unsaved copy would leave the post pointing at a record that never gets saved
+    # (its user_id uniqueness validation fails), and the counter cache increment on it raises in Rails 8.1+.
     def ensure_user_detail
-      build_user_detail if user && !user_detail
+      return unless user
+      return if user_detail&.persisted?
+      self.user_detail = Thredded::UserDetail.find_by(user_id: user_id) || user_detail || build_user_detail
     end
   end
 end
