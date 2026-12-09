@@ -90,4 +90,8 @@ Dummy::Application.configure do
     policy.script_src :self, :https
     policy.style_src :self, :https, :unsafe_inline
   end
+  # Inline scripts (e.g. the one in thredded/shared/_page) are only allowed by the policy above if they have a nonce.
+  # On Turbo visits, Turbo gives the scripts of the new page the nonce of the current one (from the csp_meta_tag).
+  config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
+  config.content_security_policy_nonce_directives = %w[script-src]
 end
