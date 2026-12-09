@@ -16,7 +16,7 @@ module Thredded
         p.add_next_sibling element
         # Move all the elements after the block element to a new paragraph
         unless children_after.empty?
-          new_p = Nokogiri::XML::Node.new 'p', doc
+          new_p = Nokogiri::XML::Node.new 'p', doc.document
           element.add_next_sibling new_p
           children_after.each { |child| new_p.add_child child }
         end
