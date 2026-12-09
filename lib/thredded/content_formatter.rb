@@ -113,7 +113,7 @@ module Thredded
     def format_content(content)
       context = content_pipeline_options.deep_merge(@pipeline_options).merge(view_context: @view_context).freeze
       result = {}
-      output = content_pipeline_filters.inject(content) { |doc, filter| filter.call(doc, context, result) }
+      output = content_pipeline_filters.reduce(content) { |doc, filter| filter.call(doc, context, result) }
       # rubocop:disable Rails/OutputSafety
       output.to_s.html_safe
       # rubocop:enable Rails/OutputSafety

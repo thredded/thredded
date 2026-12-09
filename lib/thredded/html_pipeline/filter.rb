@@ -40,7 +40,7 @@ module Thredded
 
       # @return [String, Nokogiri::HTML::DocumentFragment]
       def call
-        raise NotImplementedError
+        fail NotImplementedError
       end
 
       # @return [Nokogiri::HTML::DocumentFragment] the document, parsed from the html if necessary.
@@ -56,7 +56,7 @@ module Thredded
       # @param node [Nokogiri::XML::Node]
       # @param tags [Array<String>] lowercase tag names.
       # @return [Boolean] whether any of the node's ancestors is one of the given tags.
-      def has_ancestor?(node, tags)
+      def has_ancestor?(node, tags) # rubocop:disable Naming/PredicateName
         while (node = node.parent)
           return true if tags.include?(node.name.downcase)
         end
@@ -70,9 +70,10 @@ module Thredded
       attr_reader :text
 
       def initialize(text, context = nil, result = nil)
-        raise TypeError, 'text cannot be HTML' if text.is_a?(Nokogiri::XML::Node)
+        fail TypeError, 'text cannot be HTML' if text.is_a?(Nokogiri::XML::Node)
+
         @text = text.respond_to?(:to_str) ? text.to_str : text.to_s
-        super nil, context, result
+        super(nil, context, result)
       end
     end
   end

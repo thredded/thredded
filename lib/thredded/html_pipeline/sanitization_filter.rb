@@ -18,7 +18,8 @@ module Thredded
       TABLE = 'table'
       TABLE_SECTIONS = Set.new(%w[thead tbody tfoot]).freeze
 
-      ANCHOR_SCHEMES = ['http', 'https', 'mailto', 'xmpp', :relative, 'github-windows', 'github-mac', 'irc', 'ircs'].freeze
+      ANCHOR_SCHEMES = ['http', 'https', 'mailto', 'xmpp', :relative, 'github-windows', 'github-mac', 'irc',
+                        'ircs'].freeze
 
       # The base sanitization allowlist. Thredded::ContentFormatter.allowlist builds on this.
       ALLOWLIST = {
@@ -31,14 +32,14 @@ module Thredded
         ].freeze,
         remove_contents: ['script'].freeze,
         attributes: {
-          'a'          => ['href'].freeze,
-          'img'        => %w[src longdesc].freeze,
-          'div'        => %w[itemscope itemtype].freeze,
+          'a' => ['href'].freeze,
+          'img' => %w[src longdesc].freeze,
+          'div' => %w[itemscope itemtype].freeze,
           'blockquote' => ['cite'].freeze,
-          'del'        => ['cite'].freeze,
-          'ins'        => ['cite'].freeze,
-          'q'          => ['cite'].freeze,
-          :all         => %w[
+          'del' => ['cite'].freeze,
+          'ins' => ['cite'].freeze,
+          'q' => ['cite'].freeze,
+          :all => %w[
             abbr accept accept-charset
             accesskey action align alt
             aria-describedby aria-hidden aria-label aria-labelledby
@@ -60,13 +61,13 @@ module Thredded
           ].freeze
         }.freeze,
         protocols: {
-          'a'          => { 'href' => ANCHOR_SCHEMES }.freeze,
+          'a' => { 'href' => ANCHOR_SCHEMES }.freeze,
           'blockquote' => { 'cite' => ['http', 'https', :relative].freeze }.freeze,
-          'del'        => { 'cite' => ['http', 'https', :relative].freeze }.freeze,
-          'ins'        => { 'cite' => ['http', 'https', :relative].freeze }.freeze,
-          'q'          => { 'cite' => ['http', 'https', :relative].freeze }.freeze,
-          'img'        => {
-            'src'      => ['http', 'https', :relative].freeze,
+          'del' => { 'cite' => ['http', 'https', :relative].freeze }.freeze,
+          'ins' => { 'cite' => ['http', 'https', :relative].freeze }.freeze,
+          'q' => { 'cite' => ['http', 'https', :relative].freeze }.freeze,
+          'img' => {
+            'src' => ['http', 'https', :relative].freeze,
             'longdesc' => ['http', 'https', :relative].freeze
           }.freeze
         }.freeze,
@@ -100,6 +101,7 @@ module Thredded
         allowlist = context[:allowlist] || ALLOWLIST
         anchor_schemes = context[:anchor_schemes]
         return allowlist unless anchor_schemes
+
         allowlist = allowlist.dup
         allowlist[:protocols] = (allowlist[:protocols] || {}).dup
         allowlist[:protocols]['a'] = (allowlist[:protocols]['a'] || {}).merge('href' => anchor_schemes)
