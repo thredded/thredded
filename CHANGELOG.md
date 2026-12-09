@@ -6,6 +6,8 @@
   `HTML::Pipeline::TextFilter` to `Thredded::HtmlPipeline::Filter` / `Thredded::HtmlPipeline::TextFilter`, and
   use `Thredded::HtmlPipeline::SanitizationFilter` in place of `HTML::Pipeline::SanitizationFilter`. Alternatively,
   html-pipeline v2 filters still work if you add `gem 'html-pipeline', '~> 2.14'` to your own Gemfile.
+* Fix "Sign Out" in the standalone layout: it was a `method: :delete` link, which needs rails-ujs, so since v2.0.0
+  it sent a GET request. It is now a button (styled as a link), which works without any JavaScript.
 
 See the full list of changes here: https://github.com/thredded/thredded/compare/v2.0.0...main
 

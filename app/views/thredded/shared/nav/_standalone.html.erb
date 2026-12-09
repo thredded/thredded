@@ -1,7 +1,8 @@
 <li class="thredded--user-navigation--standalone--session thredded--user-navigation--item">
   <% resource_name = Thredded.user_class_name.demodulize.underscore %>
   <% if thredded_signed_in? %>
-    <%= link_to main_app.send(:"destroy_#{resource_name}_session_path"), method: :delete do %>
+    <%# A button and not a link, so that it works without any javascript (the standalone layout has no Turbo). %>
+    <%= button_to main_app.send(:"destroy_#{resource_name}_session_path"), method: :delete do %>
       <%= t('thredded.nav.sign_out') %>
     <% end %>
   <% else %>
