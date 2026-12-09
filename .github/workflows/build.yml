@@ -85,24 +85,24 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
       with:
         ruby-version: ${{ matrix.ruby }}
         bundler-cache: true # install gems and cache
 
     - name: Set up Chrome
-      uses: browser-actions/setup-chrome@v2
+      uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2.2.0
 
     - name: Set up Node.js
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
       with:
         node-version: ${{ matrix.node }}
 
     - name: Restore Yarn cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       id: restore-yarn-cache
       with:
         path: |
@@ -116,7 +116,7 @@ jobs:
       run: yarn install --frozen-lockfile
 
     - name: Save Yarn cache
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       if: steps.restore-yarn-cache.outputs.cache-hit != 'true'
       with:
         path: |
@@ -124,7 +124,7 @@ jobs:
         key: yarn-${{ runner.os }}-${{ hashFiles('spec/dummy/yarn.lock') }}
 
     - name: Restore compiled assets cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       id: restore-assets-cache
       if: matrix.db == 'sqlite3'
       with:
@@ -143,7 +143,7 @@ jobs:
         bundle exec rails assets:precompile
 
     - name: Save compiled assets cache
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       if: matrix.db == 'sqlite3' && steps.restore-assets-cache.outputs.cache-hit != 'true'
       with:
         path: |
@@ -173,7 +173,7 @@ jobs:
 
     - name: Upload capybara screenshots as artifacts after failure
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: capybara-rails${{ matrix.rails_version }}-ruby${{ matrix.ruby }}-${{ matrix.db }}
         path: spec/dummy/tmp/capybara/
@@ -189,10 +189,10 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
       with:
         ruby-version: 3.4
         bundler-cache: true
@@ -210,10 +210,10 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
       with:
         ruby-version: 3.4
         bundler-cache: true
