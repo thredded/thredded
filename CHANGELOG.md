@@ -1,6 +1,10 @@
 # Unreleased
 
-* Drop the html-pipeline dependency (Thredded was limited to html-pipeline < 3). Thredded now runs its content
+See the full list of changes here: https://github.com/thredded/thredded/compare/v2.1.0...main
+
+# v2.1.0
+
+* (**Possible breaking change**) Drop the html-pipeline dependency (Thredded was limited to html-pipeline < 3). Thredded now runs its content
   filters itself, still using Nokogiri and Sanitize, so the rendered output and the `ContentFormatter.allowlist`
   format are unchanged. If you have custom filters, change their superclass from `HTML::Pipeline::Filter` /
   `HTML::Pipeline::TextFilter` to `Thredded::HtmlPipeline::Filter` / `Thredded::HtmlPipeline::TextFilter`, and
@@ -9,7 +13,7 @@
 * Fix "Sign Out" in the standalone layout: it was a `method: :delete` link, which needs rails-ujs, so since v2.0.0
   it sent a GET request. It is now a button (styled as a link), which works without any JavaScript.
 
-See the full list of changes here: https://github.com/thredded/thredded/compare/v2.0.0...main
+See the full list of changes here: https://github.com/thredded/thredded/compare/v2.0.0...v2.1.0
 
 # v2.0.0
 
