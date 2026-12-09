@@ -4,8 +4,6 @@
 require 'pundit'
 require 'db_text_search'
 require 'friendly_id'
-require 'html/pipeline'
-require 'html/pipeline/sanitization_filter'
 require 'rinku'
 require 'kaminari'
 require 'rails_gravatar'
@@ -17,6 +15,8 @@ require 'inline_svg'
 # Require these explictly to make sure they are not reloaded.
 # This allows for configuring them by accessing class methods in the initializer.
 require 'thredded/formatting_demo_content'
+require 'thredded/html_pipeline/filter'
+require 'thredded/html_pipeline/sanitization_filter'
 require 'thredded/html_pipeline/utils'
 require 'thredded/html_pipeline/at_mention_filter'
 require 'thredded/html_pipeline/autolink_filter'

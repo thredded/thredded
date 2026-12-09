@@ -42,7 +42,7 @@ module Thredded
         %w[<spoiler> </spoiler>],
       ].freeze
 
-      class BeforeMarkup < ::HTML::Pipeline::Filter
+      class BeforeMarkup < ::Thredded::HtmlPipeline::Filter
         def call
           @html = +html # Unfreeze
           SpoilerTagFilter.spoiler_tags_replacements.each do |(pattern, replacement)|
@@ -52,7 +52,7 @@ module Thredded
         end
       end
 
-      class AfterMarkup < ::HTML::Pipeline::Filter
+      class AfterMarkup < ::Thredded::HtmlPipeline::Filter
         include ::Thredded::HtmlPipeline::Utils
 
         SPOILER_START = [PLACEHOLDER_START_BLOCK, PLACEHOLDER_START_SPAN].freeze

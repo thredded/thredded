@@ -118,7 +118,9 @@ Thredded.layout = 'thredded/application'
 
 # ===> Emoji using the 'gemoji' gem
 # 1. Install `gemoji` following instruction at https://github.com/github/gemoji.
-# 2. Uncomment the following line:
+# 2. Add `gem 'html-pipeline', '~> 2.14'` to your Gemfile (Thredded no longer depends on it) and
+#    `require 'html/pipeline'` here.
+# 3. Uncomment the following line:
 # Thredded::ContentFormatter.after_markup_filters.insert(1, HTML::Pipeline::EmojiFilter)
 
 # Change the HTML sanitization settings used by Thredded.

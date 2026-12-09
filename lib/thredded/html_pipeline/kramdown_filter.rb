@@ -3,7 +3,7 @@
 require 'kramdown'
 module Thredded
   module HtmlPipeline
-    class KramdownFilter < ::HTML::Pipeline::TextFilter
+    class KramdownFilter < ::Thredded::HtmlPipeline::TextFilter
       class << self
         attr_accessor :options
       end

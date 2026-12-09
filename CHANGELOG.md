@@ -1,5 +1,12 @@
 # Unreleased
 
+* Drop the html-pipeline dependency (Thredded was limited to html-pipeline < 3). Thredded now runs its content
+  filters itself, still using Nokogiri and Sanitize, so the rendered output and the `ContentFormatter.allowlist`
+  format are unchanged. If you have custom filters, change their superclass from `HTML::Pipeline::Filter` /
+  `HTML::Pipeline::TextFilter` to `Thredded::HtmlPipeline::Filter` / `Thredded::HtmlPipeline::TextFilter`, and
+  use `Thredded::HtmlPipeline::SanitizationFilter` in place of `HTML::Pipeline::SanitizationFilter`. Alternatively,
+  html-pipeline v2 filters still work if you add `gem 'html-pipeline', '~> 2.14'` to your own Gemfile.
+
 See the full list of changes here: https://github.com/thredded/thredded/compare/v2.0.0...main
 
 # v2.0.0
@@ -20,7 +27,6 @@ See the full list of changes here: https://github.com/thredded/thredded/compare/
 * drop `ContentFormatter.whitelist` just use `ContentFormatter.allowlist`
 
 See the full list of changes here: https://github.com/thredded/thredded/compare/v1.2.1...v2.0.0
-
 
 # v1.2.1
 
