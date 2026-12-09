@@ -20,6 +20,7 @@ class SessionsController < ApplicationController
 
   def destroy
     session[:user_id] = nil
-    redirect_to thredded.root_path, notice: 'Signed out.'
+    # 303, so that the browser follows the redirect with a GET (not with another DELETE)
+    redirect_to thredded.root_path, notice: 'Signed out.', status: :see_other
   end
 end

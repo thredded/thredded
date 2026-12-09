@@ -15,6 +15,26 @@
   }
 }
 
+// The sign out button of the standalone layout, styled as the links next to it.
+.thredded--user-navigation--standalone--session form.button_to {
+  display: inline-block;
+  margin: 0;
+
+  > button {
+    @extend %thredded--nav-link;
+    // Override potential global button rules
+    background: none;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    color: $thredded-secondary-nav-color;
+    cursor: pointer;
+    font: inherit;
+    margin: 0;
+    padding: $thredded-small-spacing 0;
+  }
+}
+
 .thredded--user-navigation--private-topics--unread,
 .thredded--user-navigation--moderation--pending-count,
 .thredded--user-navigation--unread-topics--followed-count {
