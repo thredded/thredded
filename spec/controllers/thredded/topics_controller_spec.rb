@@ -209,6 +209,17 @@ module Thredded
           expect(@topic.sticky?).to be(false)
         end
       end
+
+      context 'as a user who cannot update the topic' do
+        let(:topic_params) do
+          { title: 'new title', messageboard_id: '987654321', locked: '1', sticky: '1' }
+        end
+
+        it 'does not reveal whether the destination messageboard exists' do
+          do_update
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
     end
 
     describe 'POST follow' do
