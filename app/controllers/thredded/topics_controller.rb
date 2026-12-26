@@ -206,6 +206,20 @@ module Thredded
     def topic_params_for_update
       params
         .expect(topic: [:title, :locked, :sticky, :messageboard_id, { category_ids: [] }])
+        .tap do |topic_params|
+          drop_moderator_only_topic_params!(
+            topic_params, messageboards: [messageboard, *update_destination_messageboard(topic_params)]
+          )
+        end
+    end
+
+    # @return [Array<Thredded::Messageboard>] the destination messageboard, if the update moves the topic.
+    def update_destination_messageboard(topic_params)
+      destination_id = topic_params[:messageboard_id].presence
+      return [] if destination_id.nil? || destination_id.to_s == messageboard.id.to_s
+      # A nonexistent destination must not raise here: this runs before the update is authorized,
+      # and raising would reveal whether the messageboard exists to users who cannot update the topic.
+      Array(Thredded::Messageboard.find_by(id: destination_id))
     end
 
     def current_page
