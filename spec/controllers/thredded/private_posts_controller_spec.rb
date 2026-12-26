@@ -15,6 +15,38 @@ module Thredded
       allow(controller).to receive_messages(the_current_user: user)
     end
 
+    context 'when anonymous and the post author was hard-deleted (user_id is nil)' do
+      before do
+        allow(controller).to receive_messages(the_current_user: nil)
+        # Make the attacked post a reply, so that `destroy?` is not short-circuited
+        # by the first-post-in-topic rule.
+        create(:private_post, postable: private_topic, user: user, created_at: 1.hour.ago)
+        private_post.update_columns(user_id: nil)
+      end
+
+      let(:topic_and_post_params) { { private_topic_id: private_topic.slug, id: private_post.id } }
+
+      it 'GET edit does not disclose the post' do
+        get :edit, params: topic_and_post_params
+        expect(response).to have_http_status(:forbidden)
+        expect(response.body).not_to include(private_post.content)
+      end
+
+      it 'PATCH update does not change the post' do
+        expect do
+          patch :update, params: topic_and_post_params.merge(post: { content: 'rewritten by attacker' })
+        end.not_to(change { private_post.reload.content })
+        expect(response).to have_http_status(:forbidden)
+      end
+
+      it 'DELETE destroy does not delete the post' do
+        expect do
+          delete :destroy, params: topic_and_post_params
+        end.not_to change(Thredded::PrivatePost, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
     describe 'POST mark_as_read' do
       subject(:do_post_request) { post :mark_as_read, params: { id: private_post.id } }
 

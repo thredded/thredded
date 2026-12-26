@@ -8,6 +8,7 @@ module Thredded
 
     helper_method :topic
 
+    before_action :thredded_require_login!
     after_action :verify_authorized
 
     def new
