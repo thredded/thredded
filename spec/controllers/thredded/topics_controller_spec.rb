@@ -139,6 +139,76 @@ module Thredded
           post :create, params: { messageboard_id: @messageboard.slug, topic: topic_params, next_page: next_page_url }
         end.to raise_error(/#{next_page_url}/)
       end
+
+      context 'with the moderator-only locked/sticky attributes' do
+        let(:topic_params) { { title: 'one', content: 'something', locked: '1', sticky: '1' } }
+
+        it 'ignores them for a non-moderator' do
+          post :create, params: { messageboard_id: @messageboard.slug, topic: topic_params }
+          topic = Topic.order(:id).last
+          expect(topic.locked?).to be(false)
+          expect(topic.sticky?).to be(false)
+        end
+
+        it 'applies them for a moderator' do
+          allow(controller).to receive_messages(the_current_user: create(:user, :admin))
+          post :create, params: { messageboard_id: @messageboard.slug, topic: topic_params }
+          topic = Topic.order(:id).last
+          expect(topic.locked?).to be(true)
+          expect(topic.sticky?).to be(true)
+        end
+      end
+    end
+
+    describe 'PATCH update' do
+      let(:topic_params) { { title: 'new title', locked: '1', sticky: '1' } }
+
+      subject(:do_update) do
+        patch :update, params: { messageboard_id: @messageboard.slug, id: @topic.slug, topic: topic_params }
+      end
+
+      context 'as the topic author who is not a moderator' do
+        before { @topic.update_columns(user_id: user.id) }
+
+        it 'updates the title but ignores the moderator-only locked/sticky attributes' do
+          do_update
+          @topic.reload
+          expect(@topic.title).to eq('new title')
+          expect(@topic.locked?).to be(false)
+          expect(@topic.sticky?).to be(false)
+        end
+      end
+
+      context 'as a moderator' do
+        before { allow(controller).to receive_messages(the_current_user: create(:user, :admin)) }
+
+        it 'applies the locked/sticky attributes' do
+          do_update
+          @topic.reload
+          expect(@topic.locked?).to be(true)
+          expect(@topic.sticky?).to be(true)
+        end
+      end
+
+      context 'when moving the topic, as a moderator of the source messageboard only' do
+        let(:other_messageboard) { create(:messageboard) }
+        let(:topic_params) do
+          { title: 'new title', messageboard_id: other_messageboard.id, locked: '1', sticky: '1' }
+        end
+
+        before do
+          @topic.update_columns(user_id: user.id)
+          allow(user).to receive(:thredded_can_moderate_messageboard?) { |messageboard| messageboard == @messageboard }
+        end
+
+        it 'moves the topic but ignores the locked/sticky attributes' do
+          do_update
+          @topic.reload
+          expect(@topic.messageboard).to eq(other_messageboard)
+          expect(@topic.locked?).to be(false)
+          expect(@topic.sticky?).to be(false)
+        end
+      end
     end
 
     describe 'POST follow' do
