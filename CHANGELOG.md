@@ -1,6 +1,27 @@
 # Unreleased
 
-See the full list of changes here: https://github.com/thredded/thredded/compare/v2.1.0...main
+See the full list of changes here: https://github.com/thredded/thredded/compare/v2.1.1...main
+
+# v2.1.1
+
+This is a security release. All users are advised to upgrade as soon as possible.
+
+* **Security fix**: unauthenticated visitors could read, edit and delete private posts whose author
+  had been hard-deleted (the posts' `user_id` is nullified, which matched the anonymous user's nil id).
+  Private post permissions now always deny anonymous users, and the private posts controller requires
+  login. See the advisory for details and workarounds:
+  [GHSA-965v-qm8r-37w3](https://github.com/thredded/thredded/security/advisories/GHSA-965v-qm8r-37w3)
+* **Security fix**: any registered user could set the moderator-only `locked` and `sticky` flags on
+  topics they created or owned by crafting a request (the moderator-only gate was view-layer only).
+  These attributes are now ignored unless the user can moderate every messageboard involved,
+  including the destination when moving a topic. See the advisory for details and workarounds:
+  [GHSA-pcm6-95r6-wg8g](https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g)
+* Private topic creation now enforces the create policy, so users blocked by moderation can no
+  longer start new private topics [#1036](https://github.com/thredded/thredded/pull/1036)
+
+Thanks to Yanxiang Ma for privately reporting all three of the issues fixed in this release.
+
+See the full list of changes here: https://github.com/thredded/thredded/compare/v2.1.0...v2.1.1
 
 # v2.1.0
 
