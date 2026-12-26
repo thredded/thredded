@@ -48,7 +48,7 @@ module Thredded
     private
 
     def own_post?
-      @user.id == @post.user_id
+      !anonymous? && @user.id == @post.user_id
     end
   end
 end
