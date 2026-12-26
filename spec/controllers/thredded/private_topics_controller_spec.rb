@@ -42,5 +42,25 @@ module Thredded
 
       include_examples 'private topic creation'
     end
+
+    describe 'create by a user blocked by moderation' do
+      let(:user) { create(:user, :blocked) }
+
+      subject(:do_create) do
+        post :create, params: {
+          private_topic: { content: 'blah', user_ids: [create(:user).id], title: 'titleasdfa' }
+        }
+      end
+
+      it 'does not create the private topic' do
+        expect { do_create }.not_to change(PrivateTopic, :count)
+        expect(response).to have_http_status(:forbidden)
+      end
+
+      it 'does not notify anyone' do
+        expect(NotifyPrivateTopicUsers).not_to receive(:new)
+        do_create
+      end
+    end
   end
 end
