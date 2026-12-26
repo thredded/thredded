@@ -40,6 +40,9 @@ module Thredded
     def save
       @user_ids ||= []
       @user_ids += Thredded.user_class.where(Thredded.user_name_column => parse_names(user_names)).pluck(:id)
+      # The private topic may have been built before the user names were resolved above,
+      # e.g. by authorization; make sure it has the complete list of users.
+      private_topic.users = private_users
 
       return false unless valid?
 

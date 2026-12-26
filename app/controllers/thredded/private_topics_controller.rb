@@ -6,6 +6,7 @@ module Thredded
     include Thredded::NewPrivatePostParams
 
     before_action :thredded_require_login!
+    after_action :verify_authorized, except: %i[index]
 
     def index
       page_scope = Thredded::PrivateTopic
@@ -45,6 +46,7 @@ module Thredded
 
     def create
       @private_topic = Thredded::PrivateTopicForm.new(new_private_topic_params)
+      authorize_creating @private_topic.private_topic
       if @private_topic.save
         redirect_to @private_topic.private_topic
       else
